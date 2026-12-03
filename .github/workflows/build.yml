@@ -17,9 +17,12 @@ jobs:
           java-version: '17'
 
       - name: Configurar Android SDK
+        shell: bash
         run: |
-          sdkmanager --licenses < /dev/null
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          SDK="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          set +o pipefail
+          yes | "$SDK" --licenses
+          "$SDK" "platforms;android-35" "build-tools;35.0.0"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
